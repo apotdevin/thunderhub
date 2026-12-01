@@ -300,6 +300,26 @@ type CreateInvoice {
   tokens: Float
 }
 
+type CreateLoopOut {
+  htlc_address: String!
+  id: String!
+  server_message: String
+}
+
+input CreateLoopOutInput {
+  address: String
+  amount: Float!
+  channels: [String!]
+  conf_target: Int
+  label: String
+  max_miner_fee: Float!
+  max_prepay_amt: Float!
+  max_prepay_routing_fee: Float!
+  max_swap_fee: Float!
+  max_swap_routing_fee: Float!
+  swap_publication_deadline: Float!
+}
+
 type CreateMacaroon {
   base: String!
   hex: String!
@@ -487,6 +507,45 @@ input LndInput {
   socket: String!
 }
 
+type LoopInfo {
+  network: String!
+  version: String!
+}
+
+type LoopOutQuote {
+  amount: Float!
+  conf_target: Int!
+  htlc_sweep_fee_sat: Float!
+  max_miner_fee: Float!
+  max_prepay_amt: Float!
+  max_prepay_routing_fee: Float!
+  max_swap_fee: Float!
+  max_swap_routing_fee: Float!
+  prepay_amt_sat: Float!
+  swap_fee_sat: Float!
+  swap_publication_deadline: Float!
+}
+
+type LoopOutTerms {
+  max_swap_amount: Float!
+  min_swap_amount: Float!
+}
+
+type LoopSwap {
+  amt: Float!
+  cost_offchain: Float!
+  cost_onchain: Float!
+  cost_server: Float!
+  failure_reason: String
+  htlc_address: String!
+  id: String!
+  initiation_time: String!
+  label: String
+  last_update_time: String!
+  outgoing_chan_set: [String!]!
+  state: String!
+}
+
 type MagmaMutations {
   cancel_order(input: CancelMagmaOrderInput!): CancelMagmaOrderResult!
 }
@@ -555,6 +614,7 @@ type Mutation {
   createAddress(type: String! = "p2tr"): String!
   createBoltzReverseSwap(address: String, amount: Float!): CreateBoltzReverseSwapType!
   createInvoice(amount: Float!, description: String, includePrivate: Boolean, secondsUntil: Float): CreateInvoice!
+  createLoopOut(input: CreateLoopOutInput!): CreateLoopOut!
   createMacaroon(permissions: NetworkInfoInput!): CreateMacaroon!
   executeTrade(input: ExecuteTradeInput!): ExecuteTradeResult!
   fetchLnUrl(url: String!): LnUrlRequest!
@@ -873,6 +933,10 @@ type Query {
   getLatestVersion: String!
   getLightningAddressInfo(address: String!): PayRequest!
   getLiquidityPerUsd: String!
+  getLoopInfo: LoopInfo
+  getLoopOutQuote(amount: Float!, conf_target: Int, fast: Boolean): LoopOutQuote!
+  getLoopOutTerms: LoopOutTerms!
+  getLoopSwaps: [LoopSwap!]!
   getNetworkInfo: NetworkInfo!
   getNode(publicKey: String!, withoutChannels: Boolean): Node!
   getNodeBalances: Balances!

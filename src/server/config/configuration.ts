@@ -8,6 +8,9 @@ type SSOConfig = {
   macaroonPath: string;
   dangerousNoSSOAuth: boolean;
   nodeType: string;
+  loopServerUrl: string;
+  loopMacaroonPath: string;
+  loopCertPath: string;
 };
 
 type Throttler = {
@@ -179,6 +182,9 @@ export default (): ConfigType => {
     macaroonPath: process.env.SSO_MACAROON_PATH || '',
     dangerousNoSSOAuth: process.env.DANGEROUS_NO_SSO_AUTH === 'true',
     nodeType: getValidNodeType(process.env.SSO_NODE_TYPE),
+    loopServerUrl: process.env.SSO_LOOP_SERVER_URL || '',
+    loopMacaroonPath: process.env.SSO_LOOP_MACAROON_PATH || '',
+    loopCertPath: process.env.SSO_LOOP_CERT_PATH || '',
   };
 
   const throttler = {

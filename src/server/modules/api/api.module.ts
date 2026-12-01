@@ -20,6 +20,7 @@ import { ForwardsModule } from './forwards/forwards.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { InvoicesModule } from './invoices/invoices.module';
 import { BoltzModule } from './boltz/boltz.module';
+import { LoopModule } from './loop/loop.module';
 import { UserConfigModule } from './userConfig/userConfig.module';
 import { TapdApiModule } from './tapd/tapd.module';
 import { MagmaModule } from './magma/magma.module';
@@ -50,6 +51,7 @@ import { PublicModule } from './public/public.module';
     TransactionsModule,
     InvoicesModule,
     BoltzModule,
+    LoopModule,
     TapdApiModule,
     MagmaModule,
     TradeModule,
