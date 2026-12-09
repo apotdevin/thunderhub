@@ -1,3 +1,5 @@
+import { parsePaymentRequest } from 'invoices';
+
 export const to = async <T>(promise: Promise<T>) => {
   return promise
     .then(data => data)
@@ -30,4 +32,18 @@ export const getErrorMsg = (error: any[] | string): string => {
 
   console.log('Unknown Error:', error);
   return 'Unknown Error';
+};
+
+// lightning's pay throws synchronously, outside of its promise, on a request
+// it cannot parse. Nothing can catch that, so the same check runs here first.
+export const normalizePaymentRequest = (request: string): string => {
+  const normalized = request.trim().replace(/^lightning:/i, '');
+
+  try {
+    parsePaymentRequest({ request: normalized });
+  } catch {
+    throw new Error('Invalid payment request');
+  }
+
+  return normalized;
 };

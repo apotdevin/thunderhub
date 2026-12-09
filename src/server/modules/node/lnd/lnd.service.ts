@@ -47,7 +47,7 @@ import {
   authenticatedLndGrpc,
   AuthenticatedLnd,
 } from 'lightning';
-import { to } from './lnd.helpers';
+import { normalizePaymentRequest, to } from './lnd.helpers';
 import EventEmitter from 'events';
 import {
   Capability,
@@ -276,7 +276,11 @@ export class LndService implements LightningProvider {
   }
 
   async pay(lnd: AuthenticatedLnd, options: PayOptions) {
-    return to(pay({ lnd, ...options } as any));
+    const request = options.request
+      ? normalizePaymentRequest(options.request)
+      : undefined;
+
+    return to(pay({ lnd, ...options, request } as any));
   }
 
   async createInvoice(lnd: AuthenticatedLnd, options: CreateInvoiceOptions) {
