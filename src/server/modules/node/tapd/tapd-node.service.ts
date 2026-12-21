@@ -339,27 +339,9 @@ export class TapdNodeService {
   }): Promise<AddFederationServerResponse> {
     const tapd = this.getTapd(opts.id);
 
-    const result = await tapd.universe.addFederationServer({
+    return tapd.universe.addFederationServer({
       servers: [{ host: opts.host }],
     });
-
-    // Enable sync insert for both issuance and transfer proofs
-    await tapd.universe.setFederationSyncConfig({
-      globalSyncConfigs: [
-        {
-          proofType: 'PROOF_TYPE_ISSUANCE',
-          allowSyncInsert: true,
-          allowSyncExport: true,
-        },
-        {
-          proofType: 'PROOF_TYPE_TRANSFER',
-          allowSyncInsert: true,
-          allowSyncExport: true,
-        },
-      ],
-    });
-
-    return result;
   }
 
   async deleteFederationServer(opts: {
