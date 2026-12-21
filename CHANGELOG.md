@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.19.2](https://github.com/apotdevin/thunderhub/compare/v0.19.1...v0.19.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* stop enabling tapd global universe sync insert ([#794](https://github.com/apotdevin/thunderhub/issues/794)) ([619c3ff](https://github.com/apotdevin/thunderhub/commit/619c3ffc885f9a2dd2bc2a645ce58b71b327a478))
+
 ## [0.19.1](https://github.com/apotdevin/thunderhub/compare/v0.19.0...v0.19.1) (2026-10-22)
 
 
