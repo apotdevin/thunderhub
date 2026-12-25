@@ -59,6 +59,12 @@ export class AccountsService implements OnModuleInit {
         socket: ssoUrl,
         cert: ssoCert,
         twofaSecret: '',
+        loop: this.filesService.getLoopConnection({
+          name: 'SSO Account',
+          loopServerUrl: this.configService.get('sso.loopServerUrl'),
+          loopMacaroonPath: this.configService.get('sso.loopMacaroonPath'),
+          loopCertificatePath: this.configService.get('sso.loopCertPath'),
+        }),
       };
 
       const provider = this.providerRegistry.getProvider(ssoNodeType);

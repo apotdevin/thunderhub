@@ -11,6 +11,7 @@ import {
   AccountType,
   BitcoinNetwork,
   EncodingType,
+  LoopConnection,
   ParsedAccount,
   UnresolvedAccountType,
 } from './files.types';
@@ -232,6 +233,44 @@ export class FilesService {
     return null;
   }
 
+  getLoopConnection({
+    name,
+    loopServerUrl,
+    loopMacaroonPath,
+    loopCertificatePath,
+  }: AccountType): LoopConnection | undefined {
+    if (!loopServerUrl && !loopMacaroonPath && !loopCertificatePath) {
+      return undefined;
+    }
+
+    if (!loopServerUrl || !loopMacaroonPath || !loopCertificatePath) {
+      const missing = [
+        !loopServerUrl && 'loopServerUrl',
+        !loopMacaroonPath && 'loopMacaroonPath',
+        !loopCertificatePath && 'loopCertificatePath',
+      ].filter(Boolean);
+
+      this.logger.warn(
+        `Loop is disabled for account ${name}: missing ${missing.join(', ')}`
+      );
+      return undefined;
+    }
+
+    const macaroon = this.readFile(loopMacaroonPath);
+    const cert = this.readFile(loopCertificatePath, 'utf-8');
+
+    if (!macaroon || !cert) {
+      this.logger.warn(
+        `Loop is disabled for account ${name}: unable to read its macaroon or certificate`
+      );
+      return undefined;
+    }
+
+    this.logger.info(`Loop is enabled for account ${name} (${loopServerUrl})`);
+
+    return { socket: loopServerUrl, macaroon, cert };
+  }
+
   getAccounts(filePath: string): ParsedAccount[] {
     if (filePath === '') {
       this.logger.verbose('No account config file path provided');
@@ -350,6 +389,7 @@ export class FilesService {
       password: password || masterPassword || '',
       twofaSecret: twofaSecret || '',
       authToken: authToken || undefined,
+      loop: this.getLoopConnection(resolvedAccount),
       ...encryptedProps,
     };
   }

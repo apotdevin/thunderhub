@@ -23,6 +23,9 @@ export type AccountType = {
   encrypted?: boolean;
   twofaSecret?: string | null;
   authToken?: string;
+  loopServerUrl?: string;
+  loopMacaroonPath?: string;
+  loopCertificatePath?: string;
 };
 
 export type UnresolvedAccountType = {
@@ -39,6 +42,18 @@ export type UnresolvedAccountType = {
   certificate?: string;
   encrypted?: boolean | string;
   authToken?: string;
+  loopServerUrl?: string;
+  loopMacaroonPath?: string;
+  loopCertificatePath?: string;
+};
+
+/** Connection to the account's Lightning Loop daemon (loopd) REST API. */
+export type LoopConnection = {
+  socket: string;
+  /** Hex encoded macaroon. */
+  macaroon: string;
+  /** PEM encoded TLS certificate. */
+  cert: string;
 };
 
 export type ParsedAccount = {
@@ -55,6 +70,7 @@ export type ParsedAccount = {
   encryptedMacaroon: string;
   twofaSecret: string;
   authToken?: string;
+  loop?: LoopConnection;
 };
 
 export type AccountConfigType = {

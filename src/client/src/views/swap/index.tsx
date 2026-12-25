@@ -11,6 +11,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { BoltzDisabledNotice } from './BoltzDisabledNotice';
 import { BOLTZ_SWAPS_DISABLED, BOLTZ_STATUS_URL } from './boltzDisabled';
+import { useGetLoopInfoQuery } from '../../graphql/queries/__generated__/getLoopInfo.generated';
+import { LoopOut, LoopOutHint, LoopOutUnavailable } from './LoopOut';
 
 const StartSwapCard = () => {
   const { data, loading, error } = useGetBoltzInfoQuery({
@@ -61,12 +63,21 @@ const StartSwapCard = () => {
   );
 };
 
-export const SwapView = () => (
-  <div className="flex flex-col gap-4">
-    <h2 className="text-lg font-semibold">Reverse Swap</h2>
+export const SwapView = () => {
+  const { data, loading, error } = useGetLoopInfoQuery();
+  const loop = data?.getLoopInfo;
 
-    {BOLTZ_SWAPS_DISABLED ? <BoltzDisabledNotice /> : <StartSwapCard />}
+  return (
+    <div className="flex flex-col gap-4">
+      {error && <LoopOutUnavailable error={error} />}
+      {loop && <LoopOut version={loop.version} network={loop.network} />}
 
-    <SwapStatus />
-  </div>
-);
+      <h2 className="text-lg font-semibold">Reverse Swap</h2>
+
+      {BOLTZ_SWAPS_DISABLED ? <BoltzDisabledNotice /> : <StartSwapCard />}
+      {!loading && !error && !loop && <LoopOutHint />}
+
+      <SwapStatus />
+    </div>
+  );
+};

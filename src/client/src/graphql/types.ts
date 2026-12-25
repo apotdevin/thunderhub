@@ -363,6 +363,27 @@ export type CreateInvoice = {
   tokens?: Maybe<Scalars['Float']['output']>;
 };
 
+export type CreateLoopOut = {
+  __typename?: 'CreateLoopOut';
+  htlc_address: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  server_message?: Maybe<Scalars['String']['output']>;
+};
+
+export type CreateLoopOutInput = {
+  address?: InputMaybe<Scalars['String']['input']>;
+  amount: Scalars['Float']['input'];
+  channels?: InputMaybe<Array<Scalars['String']['input']>>;
+  conf_target?: InputMaybe<Scalars['Int']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  max_miner_fee: Scalars['Float']['input'];
+  max_prepay_amt: Scalars['Float']['input'];
+  max_prepay_routing_fee: Scalars['Float']['input'];
+  max_swap_fee: Scalars['Float']['input'];
+  max_swap_routing_fee: Scalars['Float']['input'];
+  swap_publication_deadline: Scalars['Float']['input'];
+};
+
 export type CreateMacaroon = {
   __typename?: 'CreateMacaroon';
   base: Scalars['String']['output'];
@@ -567,6 +588,49 @@ export type LndInput = {
   socket: Scalars['String']['input'];
 };
 
+export type LoopInfo = {
+  __typename?: 'LoopInfo';
+  network: Scalars['String']['output'];
+  version: Scalars['String']['output'];
+};
+
+export type LoopOutQuote = {
+  __typename?: 'LoopOutQuote';
+  amount: Scalars['Float']['output'];
+  conf_target: Scalars['Int']['output'];
+  htlc_sweep_fee_sat: Scalars['Float']['output'];
+  max_miner_fee: Scalars['Float']['output'];
+  max_prepay_amt: Scalars['Float']['output'];
+  max_prepay_routing_fee: Scalars['Float']['output'];
+  max_swap_fee: Scalars['Float']['output'];
+  max_swap_routing_fee: Scalars['Float']['output'];
+  prepay_amt_sat: Scalars['Float']['output'];
+  swap_fee_sat: Scalars['Float']['output'];
+  swap_publication_deadline: Scalars['Float']['output'];
+};
+
+export type LoopOutTerms = {
+  __typename?: 'LoopOutTerms';
+  max_swap_amount: Scalars['Float']['output'];
+  min_swap_amount: Scalars['Float']['output'];
+};
+
+export type LoopSwap = {
+  __typename?: 'LoopSwap';
+  amt: Scalars['Float']['output'];
+  cost_offchain: Scalars['Float']['output'];
+  cost_onchain: Scalars['Float']['output'];
+  cost_server: Scalars['Float']['output'];
+  failure_reason?: Maybe<Scalars['String']['output']>;
+  htlc_address: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  initiation_time: Scalars['String']['output'];
+  label?: Maybe<Scalars['String']['output']>;
+  last_update_time: Scalars['String']['output'];
+  outgoing_chan_set: Array<Scalars['String']['output']>;
+  state: Scalars['String']['output'];
+};
+
 export type MagmaMutations = {
   __typename?: 'MagmaMutations';
   cancel_order: CancelMagmaOrderResult;
@@ -659,6 +723,7 @@ export type Mutation = {
   createAddress: Scalars['String']['output'];
   createBoltzReverseSwap: CreateBoltzReverseSwapType;
   createInvoice: CreateInvoice;
+  createLoopOut: CreateLoopOut;
   createMacaroon: CreateMacaroon;
   executeTrade: ExecuteTradeResult;
   fetchLnUrl: LnUrlRequest;
@@ -730,6 +795,10 @@ export type MutationCreateInvoiceArgs = {
   description?: InputMaybe<Scalars['String']['input']>;
   includePrivate?: InputMaybe<Scalars['Boolean']['input']>;
   secondsUntil?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type MutationCreateLoopOutArgs = {
+  input: CreateLoopOutInput;
 };
 
 export type MutationCreateMacaroonArgs = {
@@ -1164,6 +1233,10 @@ export type Query = {
   getLatestVersion: Scalars['String']['output'];
   getLightningAddressInfo: PayRequest;
   getLiquidityPerUsd: Scalars['String']['output'];
+  getLoopInfo?: Maybe<LoopInfo>;
+  getLoopOutQuote: LoopOutQuote;
+  getLoopOutTerms: LoopOutTerms;
+  getLoopSwaps: Array<LoopSwap>;
   getNetworkInfo: NetworkInfo;
   getNode: Node;
   getNodeBalances: Balances;
@@ -1223,6 +1296,12 @@ export type QueryGetInvoicesArgs = {
 
 export type QueryGetLightningAddressInfoArgs = {
   address: Scalars['String']['input'];
+};
+
+export type QueryGetLoopOutQuoteArgs = {
+  amount: Scalars['Float']['input'];
+  conf_target?: InputMaybe<Scalars['Int']['input']>;
+  fast?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type QueryGetNodeArgs = {
